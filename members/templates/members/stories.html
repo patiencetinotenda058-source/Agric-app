@@ -1,0 +1,34 @@
+{% extends 'members/base.html' %}
+{% block title %}Farmer Stories | Agric Projects Zimbabwe{% endblock %}
+{% block content %}
+<section class="section card">
+    <div class="hero-card">
+        <div>
+            <p class="label">Community stories</p>
+            <h2>Read how farmers are solving crop challenges and growing stronger harvests.</h2>
+            <p>Find practical advice shared by farmers in Zimbabwe and use their experience to improve your own farm.</p>
+            <a href="{% url 'members:home' %}" class="button">Share your story</a>
+        </div>
+    </div>
+</section>
+<section class="section">
+    {% if stories %}
+        <div class="grid grid-2">
+            {% for story in stories %}
+                <article class="card">
+                    <div class="story-meta">
+                        <strong>{{ story.name }}</strong> · {{ story.location|default:'Zimbabwe' }} · {{ story.crop }}
+                    </div>
+                    <p><strong>Question:</strong> {{ story.question|default:'No question provided' }}</p>
+                    <p>{{ story.message }}</p>
+                    <p class="story-meta">{{ story.created_at|date:'M d, Y H:i' }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card">
+            <p>No stories have been shared yet. Be the first farmer to share a challenge or success.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

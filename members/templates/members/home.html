@@ -1,0 +1,60 @@
+{% extends 'members/base.html' %}
+{% block title %}Home | Agric Projects Zimbabwe{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="hero-card card">
+        <div>
+            <p class="label">Trusted by local farmers</p>
+            <h2>Grow more crops, share your story, and learn practical farming tips.</h2>
+            <p>Connect with Agric Projects Zimbabwe for smart advice on maize, beans, tomatoes, and other crops. Submit your farming challenge so we can help you plant better, increase yields, and improve harvests.</p>
+            <a href="{% url 'members:stories' %}" class="button">View farmer stories</a>
+        </div>
+    </div>
+</section>
+<section class="section grid grid-3">
+    <div class="feature-card card">
+        <strong>Farming guidance</strong>
+        <p>Learn how to plant with proper spacing, protect seedlings from pests, and manage water for stronger crop growth.</p>
+    </div>
+    <div class="feature-card card">
+        <strong>Crop support</strong>
+        <p>Get simple advice on maize, beans, tomatoes, bananas, and other local crops to improve yields and harvest health.</p>
+    </div>
+    <div class="feature-card card">
+        <strong>Farmer stories</strong>
+        <p>See real stories from farmers in Zimbabwe and join the community by sharing your own experience and questions.</p>
+    </div>
+</section>
+<section class="section card">
+    <h3>Quick tips for better maize</h3>
+    <div class="grid grid-2" style="gap: 20px;">
+        <div>
+            <strong>Seed & spacing</strong>
+            <p>Use good quality seed, sow in rows 75 cm apart, and keep plants 20-25 cm apart in the row for strong maize stands.</p>
+        </div>
+        <div>
+            <strong>Fertilizer & water</strong>
+            <p>Apply manure or fertilizer at planting and again during early growth. Water consistently, especially during tasseling and grain fill.</p>
+        </div>
+    </div>
+</section>
+<section class="section card">
+    <h3>Share your story or ask a question</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="grid grid-2">
+            <div class="field">{{ form.name.label_tag }}{{ form.name }}</div>
+            <div class="field">{{ form.location.label_tag }}{{ form.location }}</div>
+        </div>
+        <div class="grid grid-2">
+            <div class="field">{{ form.crop.label_tag }}{{ form.crop }}</div>
+            <div class="field">{{ form.question.label_tag }}{{ form.question }}</div>
+        </div>
+        <div class="field">{{ form.message.label_tag }}{{ form.message }}</div>
+        {% if form.errors %}
+            <div class="message">Please correct the highlighted fields before submitting.</div>
+        {% endif %}
+        <button type="submit" class="button">Send your story</button>
+    </form>
+</section>
+{% endblock %}

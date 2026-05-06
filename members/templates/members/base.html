@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Agric Members{% endblock %}</title>
+    <style>
+        :root {
+            --bg: #f4f7f9;
+            --surface: #ffffff;
+            --primary: #1f6d3f;
+            --primary-soft: #d9ede4;
+            --text: #213238;
+            --muted: #5f6d75;
+            --border: rgba(99, 113, 129, 0.16);
+            --shadow: 0 20px 50px rgba(19, 50, 43, 0.08);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(180deg, #eef5f2 0%, #f7f9fb 100%);
+            color: var(--text);
+            line-height: 1.65;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(31, 109, 63, 0.12), transparent 28%),
+                        radial-gradient(circle at bottom right, rgba(58, 164, 95, 0.1), transparent 24%);
+            pointer-events: none;
+        }
+        header {
+            position: relative;
+            z-index: 1;
+            padding: 24px 0;
+            background: transparent;
+        }
+        .container {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+        .site-branding {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .site-branding h1 {
+            margin: 0;
+            font-size: clamp(1.85rem, 2.3vw, 2.4rem);
+            letter-spacing: -0.03em;
+        }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 999px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        nav a:hover,
+        nav a:focus {
+            background: rgba(31, 109, 63, 0.1);
+            color: var(--primary);
+        }
+        .section {
+            margin-bottom: 32px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            border-radius: 22px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+        .hero-card {
+            display: grid;
+            gap: 24px;
+            padding: 48px;
+        }
+        .hero-card h2 {
+            margin-top: 0;
+            font-size: clamp(2.1rem, 4vw, 3.3rem);
+            line-height: 1.05;
+        }
+        .hero-card p {
+            max-width: 72ch;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 999px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .button:hover,
+        .button:focus {
+            background: #174f2d;
+            transform: translateY(-1px);
+        }
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+        .grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .feature-card {
+            border-radius: 18px;
+            padding: 26px;
+        }
+        .feature-card strong {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        .label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+        .field {
+            margin-bottom: 20px;
+        }
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            border: 1px solid #d9e3de;
+            background: #fcfdfc;
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 1rem;
+            color: var(--text);
+        }
+        .field textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .message {
+            padding: 18px 22px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            background: #e8f5e9;
+            color: #1b4f24;
+            border: 1px solid #cfe8d7;
+        }
+        .story-meta {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+        footer {
+            padding: 28px 0 36px;
+            color: #6f7d83;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 900px) {
+            .hero-card {
+                padding: 32px;
+            }
+            .grid-3,
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 560px) {
+            nav {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .site-branding {
+                align-items: flex-start;
+            }
+            .hero-card,
+            .card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="site-branding">
+            <div>
+                <span class="label">Agric Zimbabwe</span>
+                <h1>A better way for farmers to connect and grow.</h1>
+            </div>
+            <nav aria-label="Primary navigation">
+                <a href="{% url 'members:home' %}">Home</a>
+                <a href="{% url 'members:stories' %}">Stories</a>
+            </nav>
+        </div>
+    </div>
+</header>
+<main class="container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <div class="container">
+        <p>Helping farmers in Zimbabwe connect, share, and grow together.</p>
+    </div>
+</footer>
+</body>
+</html>
